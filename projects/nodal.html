@@ -62,15 +62,8 @@
   <section>
     <h2>How I validated it</h2>
     <p>Every analysis is compared against ngspice on a fixed suite of reference circuits. Simple circuits are also checked against closed-form solutions, and CI blocks any change that breaks the suite.</p>
-    <p>CI compares 30 golden results with ngspice-42, and all of them pass. The worst error-to-tolerance ratio is shown for each analysis, so a value below 1 passes:</p>
-    <ul class="list">
-      <li>Operating point (L1, L2, L3, L5, N2, N5): 5.4e-9 (N2)</li>
-      <li>DC sweep (N1, N3 with three sweeps, N4, N6): 0.099 (N6)</li>
-      <li>AC (A1 to A6): 1.4e-3 (A3)</li>
-      <li>Transient (T1 to T6, trapezoidal and Gear): 0.818 (T4, trapezoidal)</li>
-    </ul>
-    <p>L4 is checked against an analytic solution in the Rust tests. One item is still open: the common-emitter example uses tight solver options, and at default tolerances its AC gain differs from ngspice by 2.6%.</p>
-    <p>The repository also has a performance budget that is measured on GitHub Actions. A 50-node transient ran in a median of 732.0 ms, against a budget of under 1 s.</p>
+    <p>CI runs 30 reference cases against ngspice 42, covering all four analyses, and all of them pass within tolerance. One gap is still open: at default solver tolerances, the common-emitter example's AC gain differs from ngspice by 2.6%.</p>
+    <p>Speed is checked too: a 50-node transient runs in about 0.7 s on GitHub Actions, under a 1 s budget.</p>
   </section>
   <section>
     <h2>What’s not in version 1</h2>
@@ -78,8 +71,7 @@
   </section>
   <section class="prose" aria-labelledby="gal">
     <h2 id="gal">Gallery</h2>
-    <p>Screenshots of the app.</p>
-  </section>
+      </section>
   <div class="gallery">
       <figure class="wide">
         <a href="../assets/nodal/common-emitter.jpg"><img src="../assets/nodal/common-emitter.jpg" alt="Common-emitter amplifier schematic with the AC sweep Bode plot below it, with cursors A and B placed" width="1600" height="1000" loading="lazy" decoding="async" style="aspect-ratio:16/10"></a>
