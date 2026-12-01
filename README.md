@@ -9,6 +9,7 @@ I'm Tristan, an aerospace M.Eng. student at UC Berkeley, on a double degree with
 - **[Icarus, self-landing rocket prototype](https://tristanhottier.github.io/projects/self-landing-rocket.html):** a thrust-vector-control prototype. I led the mechanical design.
 - **[Berkeley capstone](https://tristanhottier.github.io/projects/capstone-vtol.html):** a hybrid VTOL drone, still in design.
 - **[Black hole simulation](https://tristanhottier.github.io/projects/black-hole-simulation.html):** a real-time general-relativistic renderer you can [play with in the browser](https://tristanhottier.github.io/BH_Sim/).
+- **[Nodal](https://tristanhottier.github.io/projects/nodal.html):** a schematic editor and analog circuit simulator I built; it runs in the browser ([try it](https://tristanhottier.github.io/Nodal/)).
 - **[Electric utility vehicle](https://tristanhottier.github.io/projects/electric-utility-vehicle.html):** my father and I built it from scratch in 2018, and it is still in regular use.
 - **[Loop Fitness](https://tristanhottier.github.io/projects/loop-fitness.html):** a workout tracker I built for my own training.
 

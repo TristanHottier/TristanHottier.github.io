@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nodal: Circuit Simulator in the Browser | Tristan Hottier</title>
+<meta name="description" content="Nodal is a schematic editor and analog circuit simulator that I built. Its engine is written in Rust, compiled to WebAssembly and run in a Web Worker, and it runs in the browser.">
+<link rel="canonical" href="https://tristanhottier.github.io/projects/nodal.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nodal: Circuit Simulator in the Browser">
+<meta property="og:description" content="Nodal is a schematic editor and analog circuit simulator that I built. Its engine is written in Rust, compiled to WebAssembly and run in a Web Worker, and it runs in the browser.">
+<meta property="og:url" content="https://tristanhottier.github.io/projects/nodal.html">
+<meta property="og:image" content="https://tristanhottier.github.io/assets/nodal/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4e79'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' text-anchor='middle' fill='white'%3ETH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap"><a class="home" href="../index.html">Tristan Hottier</a><a href="../index.html#projects">← All projects</a></div>
+</header>
+<main class="wrap" id="main">
+  <h1>Nodal: Circuit Simulator in the Browser</h1>
+  <p class="role">Personal project · 2026</p>
+  <p class="lead">I built Nodal, a schematic editor and analog circuit simulator that runs in the browser. The engine is written in Rust, compiled to WebAssembly and run in a Web Worker, and you can try it without installing anything or creating an account.</p>
+  <figure class="hero">
+    <div class="media"><img src="../assets/nodal/cover.jpg" alt="Common-emitter amplifier schematic with its AC sweep Bode plot below, with cursors A and B placed on the magnitude curves" width="1280" height="720" fetchpriority="high" decoding="async"></div>
+    <figcaption>The common-emitter amplifier example after an AC sweep, with probes and both cursors placed.</figcaption>
+  </figure>
+  <p class="actions"><a class="btn primary" href="https://tristanhottier.github.io/Nodal/">Open Nodal</a><a class="btn" href="https://github.com/TristanHottier/Nodal">Code on GitHub</a></p>
+  <section class="glance-wrap">
+    <h2>At a glance</h2>
+    <dl class="glance">
+      <dt>Role</dt><dd>Solo project</dd>
+      <dt>Dates</dt><dd>November 2026: version 1.0.0 released on 22 November, version 1.2.0 on 27 November</dd>
+      <dt>Tools</dt><dd>Rust, WebAssembly, TypeScript, React, Vite, uPlot; ngspice for validation</dd>
+      <dt>Outcome</dt><dd>Version 1.2.0 with a live demo at tristanhottier.github.io/Nodal</dd>
+    </dl>
+  </section>
+  <section>
+    <h2>What it does</h2>
+    <p>Nodal draws a schematic and simulates it in the browser. You place parts, rotate and mirror them, draw orthogonal wires and label nets. Schematics save and load as <code>.nodal.json</code> files, and work is autosaved in the browser.</p>
+    <p>The analyses are DC operating point, DC sweep, AC small-signal (linear, decade and octave sweeps) and transient analysis. Transient runs use trapezoidal or Gear integration, with pulse, sine and PWL sources. A run can be cancelled while it is in progress.</p>
+    <p>Operating-point values appear on the schematic. Results plot with probes, two cursors and a Bode view, and engine errors are marked on the schematic.</p>
+    <h3>Devices</h3>
+    <p>The devices are R, L, C, V, I, E, G, H and F elements, an ideal op-amp, a diode, a BJT, a MOSFET Level 1 and a voltage-controlled switch. Sources can be DC, AC, pulse, sine or PWL.</p>
+    <h3>Examples</h3>
+    <p>Twelve example projects are included. They open from the first-run prompt or the Examples menu, and they include a divider, an RC low-pass, a full-wave bridge rectifier and a CMOS inverter.</p>
+    <h3>Codex</h3>
+    <p>The built-in codex has 26 entries: 18 parts, 4 analyses and 4 concepts. Each entry has prose and equations, and 22 of them have a “Try it” example.</p>
+  </section>
+  <section>
+    <h2>How it’s built</h2>
+    <p>The engine is a Rust library crate compiled to WebAssembly. It runs in a Web Worker, and the worker reports progress and can be cancelled.</p>
+    <p>The editor is a web app built with Vite, React and TypeScript. The schematic is an SVG canvas, the waveforms are drawn with uPlot, and the state is kept with Zustand. Files live in IndexedDB in the browser, and JSON files handle import and export.</p>
+    <p>A native command-line tool, <code>nodal-cli</code>, uses the same engine. Its <code>run</code> command simulates a netlist, <code>export-spice</code> prints an ngspice deck, and <code>validate</code> compares results with the ngspice goldens. The code is released under the MIT license.</p>
+  </section>
+  <section>
+    <h2>How I validated it</h2>
+    <p>Every analysis is compared against ngspice on a fixed suite of reference circuits. Simple circuits are also checked against closed-form solutions, and CI blocks any change that breaks the suite.</p>
+    <p>CI compares 30 golden results with ngspice-42, and all of them pass. The worst error-to-tolerance ratio is shown for each analysis, so a value below 1 passes:</p>
+    <ul class="list">
+      <li>Operating point (L1, L2, L3, L5, N2, N5): 5.4e-9 (N2)</li>
+      <li>DC sweep (N1, N3 with three sweeps, N4, N6): 0.099 (N6)</li>
+      <li>AC (A1 to A6): 1.4e-3 (A3)</li>
+      <li>Transient (T1 to T6, trapezoidal and Gear): 0.818 (T4, trapezoidal)</li>
+    </ul>
+    <p>L4 is checked against an analytic solution in the Rust tests. One item is still open: the common-emitter example uses tight solver options, and at default tolerances its AC gain differs from ngspice by 2.6%.</p>
+    <p>The repository also has a performance budget that is measured on GitHub Actions. A 50-node transient ran in a median of 732.0 ms, against a budget of under 1 s.</p>
+  </section>
+  <section>
+    <h2>What’s not in version 1</h2>
+    <p>Version 1 does not include digital logic, microcontroller emulation, accounts and sharing, or PCB layout.</p>
+  </section>
+  <section class="prose" aria-labelledby="gal">
+    <h2 id="gal">Gallery</h2>
+    <p>Screenshots of the app.</p>
+  </section>
+  <div class="gallery">
+      <figure class="wide">
+        <a href="../assets/nodal/common-emitter.jpg"><img src="../assets/nodal/common-emitter.jpg" alt="Common-emitter amplifier schematic with the AC sweep Bode plot below it, with cursors A and B placed" width="1600" height="1000" loading="lazy" decoding="async" style="aspect-ratio:16/10"></a>
+        <figcaption>The common-emitter amplifier example after an AC sweep, with two probes and both cursors placed.</figcaption>
+      </figure>
+      <figure class="wide">
+        <a href="../assets/nodal/codex.jpg"><img src="../assets/nodal/codex.jpg" alt="Codex drawer open on the NPN transistor entry beside the common-emitter schematic, with the transistor symbol and its pin labels" width="1600" height="1000" loading="lazy" decoding="async" style="aspect-ratio:16/10"></a>
+        <figcaption>The codex drawer open on the NPN transistor entry.</figcaption>
+      </figure>
+      <figure class="wide">
+        <a href="../assets/nodal/transient.jpg"><img src="../assets/nodal/transient.jpg" alt="RC low-pass transient plot with the input step and the slower output charging and discharging, with cursors A and B placed" width="1600" height="1000" loading="lazy" decoding="async" style="aspect-ratio:16/10"></a>
+        <figcaption>RC low-pass transient response with cursors A and B.</figcaption>
+      </figure>
+      <figure class="wide">
+        <a href="../assets/nodal/editor.jpg"><img src="../assets/nodal/editor.jpg" alt="Editor on the series RLC band-pass example, with the wire tool selected, the parts panel on the left and a resistor selected in the inspector" width="1600" height="1000" loading="lazy" decoding="async" style="aspect-ratio:16/10"></a>
+        <figcaption>The editor with the wire tool selected, the parts panel and the inspector.</figcaption>
+      </figure>
+  </div>
+  <p class="back"><a href="../index.html#projects">← All projects</a></p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© Tristan Hottier · <a href="mailto:tristan_hottier@berkeley.edu">tristan_hottier@berkeley.edu</a></span>
+    <ul>
+      <li><a href="../Tristan_Hottier_Resume.pdf">CV (PDF)</a></li>
+      <li><a href="https://www.linkedin.com/in/tristan-hottier">LinkedIn</a></li>
+      <li><a href="https://github.com/TristanHottier">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
